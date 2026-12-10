@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  dashboard:
+    build: .
+    image: dynatrace-lab-dashboard:local
+    restart: unless-stopped
+    environment:
+      ISSUE_BOARD_ORIGIN: "${ISSUE_BOARD_ORIGIN:?Set ISSUE_BOARD_ORIGIN}"
+    networks:
+      proxy:
+        aliases:
+          - dynatrace-lab-dashboard-app
+networks:
+  proxy:
+    external: true
+    name: "${PROXY_NETWORK:?Set PROXY_NETWORK}"
